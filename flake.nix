@@ -3,7 +3,13 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    hyprland.url = "github:hyprwm/Hyprland";
+    hyprland = {
+      url = "github:hyprwm/Hyprland";
+      # Home Manager overrides portalPackage with the configured Hyprland
+      # package. Keep xdg-desktop-portal-hyprland on a revision whose Nix
+      # function accepts the "hyprland" argument used by that override.
+      inputs.xdph.url = "github:hyprwm/xdg-desktop-portal-hyprland/ba31964ee42b56bcb0d3b78a64ead5d8a1c3c6f6";
+    };
   };
 
   outputs = { self, nixpkgs, hyprland, ... }@inputs: {
