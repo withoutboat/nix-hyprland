@@ -294,7 +294,10 @@
       wayland.windowManager.hyprland = {
         enable = true;
         package = hyprlandPkg;
-        portalPackage = portalPkg;
+        # XDPH is installed through xdg.portal.extraPortals below.
+        # Keep Home Manager from applying its own Hyprland override to this
+        # package: the Hyprland flake already provides the matching portal.
+        portalPackage = null;
         systemd.enable = false;
       };
 
