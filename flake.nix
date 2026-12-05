@@ -9,7 +9,7 @@
   outputs = { self, nixpkgs, hyprland, ... }@inputs: {
     homeManagerModules = {
       swappy = import ./modules/swappy.nix;
-      default = { pkgs, ... }:
+      default = { pkgs, lib, ... }:
       let
         system = pkgs.stdenv.hostPlatform.system;
         hyprlandPkg = hyprland.packages.${system}.hyprland;
@@ -59,7 +59,10 @@
       };
 
       xdg.portal = {
-        enable = true;
+        # Home Manager's Hyprland module sets this to false when
+        # portalPackage is null. This module owns and installs its portal
+        # backend explicitly, so keep the portal service enabled.
+        enable = lib.mkForce true;
         extraPortals = [
           pkgs.xdg-desktop-portal-gtk
           portalPkg
