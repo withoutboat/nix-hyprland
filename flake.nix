@@ -17,9 +17,11 @@
         portalPkg = hyprland.packages.${system}.xdg-desktop-portal-hyprland;
       in
       {
+        _module.args.hyprlandPkg = hyprlandPkg;
+
         imports = [
           ./modules/swappy.nix
-          (import ./modules/waybar { inherit hyprlandPkg; })
+          ./modules/waybar
         ];
 
         programs.swappy.enable = true;
