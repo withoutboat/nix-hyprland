@@ -16,7 +16,7 @@
     scroll-step = 5;
     tooltip = true;
     tooltip-format = "{desc}\nVolume: {volume}%";
-    on-click = "pavucontrol";
+    on-click = "uwsm app -- pavucontrol";
     on-click-right = "pamixer -t";
   };
 }
