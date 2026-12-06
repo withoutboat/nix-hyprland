@@ -17,6 +17,7 @@
     mako
     brightnessctl
     playerctl
+    blueman
     breeze-hacked-cursor-theme
     telegram-desktop
     xdg-desktop-portal-gtk

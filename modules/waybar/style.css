@@ -138,3 +138,66 @@ window#waybar {
   border-radius: 6px;
   font-weight: 500;
 }
+
+#window,
+#mpris,
+#pulseaudio,
+#network,
+#bluetooth,
+#backlight,
+#battery,
+#temperature,
+#idle_inhibitor,
+#tray {
+  padding: 2px 8px;
+  margin: 3px 1px;
+  background-color: rgba(49, 50, 68, 0.5);
+  color: #cdd6f4;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+#window {
+  color: #bac2de;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#mpris {
+  color: #cba6f7;
+  min-width: 120px;
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#bluetooth.disabled {
+  color: #6c7086;
+}
+
+#battery.warning,
+#temperature.critical {
+  color: #fab387;
+}
+
+#battery.critical {
+  color: #f38ba8;
+}
+
+#idle_inhibitor.activated {
+  color: #a6e3a1;
+}
+
+#window:hover,
+#mpris:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#backlight:hover,
+#battery:hover,
+#temperature:hover,
+#idle_inhibitor:hover,
+#tray:hover {
+  background-color: rgba(203, 166, 247, 0.2);
+  color: #cdd6f4;
+}
