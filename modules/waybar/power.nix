@@ -22,7 +22,7 @@
       format-full = "󰁹 {capacity}%";
       format-icons = [ "󰂎" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" ];
       tooltip = true;
-      tooltip-format = "{capacity}% — {timeTo}";
+      tooltip-format = "{capacity}% — {time}";
     };
 
     idle_inhibitor = {
