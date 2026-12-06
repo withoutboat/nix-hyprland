@@ -1,5 +1,4 @@
-{ hyprlandPkg }:
-{ pkgs, ... }:
+{ pkgs, hyprlandPkg, ... }:
 {
   programs.waybar = {
     enable = true;
