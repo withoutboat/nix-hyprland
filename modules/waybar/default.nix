@@ -1,7 +1,10 @@
-{ pkgs, hyprlandPkg }:
+{ hyprlandPkg }:
+{ pkgs, ... }:
 {
-  enable = true;
-  package = pkgs.waybar;
-  settings = import ./settings.nix { inherit pkgs hyprlandPkg; };
-  style = builtins.readFile ./style.css;
+  programs.waybar = {
+    enable = true;
+    package = pkgs.waybar;
+    settings = import ./settings.nix { inherit pkgs hyprlandPkg; };
+    style = builtins.readFile ./style.css;
+  };
 }
