@@ -76,7 +76,9 @@
             default = [ "hyprland" "gtk" ];
           };
         };
-        programs.waybar = import ./modules/waybar { inherit pkgs hyprlandPkg; };
+      };
+
+      programs.waybar = import ./modules/waybar { inherit pkgs hyprlandPkg; };
 
       wayland.windowManager.hyprland = {
         enable = true;
