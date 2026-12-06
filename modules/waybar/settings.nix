@@ -1,6 +1,7 @@
-{ pkgs, hyprlandPkg }:
+{ pkgs, hyprlandPkg, ... }:
+
 {
-  main = {
+  programs.waybar.settings.main = {
     layer = "top";
     position = "bottom";
     height = 36;
