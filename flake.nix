@@ -19,6 +19,7 @@
       {
         imports = [
           ./modules/swappy.nix
+          (import ./modules/waybar { inherit hyprlandPkg; })
         ];
 
         programs.swappy.enable = true;
@@ -35,7 +36,6 @@
           pkgs.hyprpaper
           pkgs.hyprlock
           pkgs.hypridle
-          pkgs.waybar
           pkgs.wofi
           pkgs.mako
           pkgs.brightnessctl
@@ -46,63 +46,61 @@
           pkgs.procps
         ];
 
-      home.sessionVariables = {
-        NIXOS_OZONE_WL = "1";
-        ELECTRON_OZONE_PLATFORM_HINT = "auto";
-        MOZ_ENABLE_WAYLAND = "1";
-        QT_QPA_PLATFORM = "wayland;xcb";
-        GDK_BACKEND = "wayland,x11,*";
-        SDL_VIDEODRIVER = "wayland";
-        CLUTTER_BACKEND = "wayland";
-        XDG_CURRENT_DESKTOP = "Hyprland";
-        XDG_SESSION_TYPE = "wayland";
-        XDG_SESSION_DESKTOP = "Hyprland";
-      };
+        home.sessionVariables = {
+          NIXOS_OZONE_WL = "1";
+          ELECTRON_OZONE_PLATFORM_HINT = "auto";
+          MOZ_ENABLE_WAYLAND = "1";
+          QT_QPA_PLATFORM = "wayland;xcb";
+          GDK_BACKEND = "wayland,x11,*";
+          SDL_VIDEODRIVER = "wayland";
+          CLUTTER_BACKEND = "wayland";
+          XDG_CURRENT_DESKTOP = "Hyprland";
+          XDG_SESSION_TYPE = "wayland";
+          XDG_SESSION_DESKTOP = "Hyprland";
+        };
 
-      xdg.portal = {
-        # Home Manager's Hyprland module sets this to false when
-        # portalPackage is null. This module owns and installs its portal
-        # backend explicitly, so keep the portal service enabled.
-        enable = lib.mkForce true;
-        extraPortals = [
-          pkgs.xdg-desktop-portal-gtk
-          portalPkg
-        ];
-        config = {
-          common = {
-            default = [ "hyprland" "gtk" ];
-          };
-          hyprland = {
-            default = [ "hyprland" "gtk" ];
+        xdg.portal = {
+          # Home Manager's Hyprland module sets this to false when
+          # portalPackage is null. This module owns and installs its portal
+          # backend explicitly, so keep the portal service enabled.
+          enable = lib.mkForce true;
+          extraPortals = [
+            pkgs.xdg-desktop-portal-gtk
+            portalPkg
+          ];
+          config = {
+            common = {
+              default = [ "hyprland" "gtk" ];
+            };
+            hyprland = {
+              default = [ "hyprland" "gtk" ];
+            };
           };
         };
+
+        wayland.windowManager.hyprland = {
+          enable = true;
+          package = hyprlandPkg;
+          # XDPH is installed through xdg.portal.extraPortals below.
+          # Keep Home Manager from applying its own Hyprland override to this
+          # package: the Hyprland flake already provides the matching portal.
+          portalPackage = null;
+          systemd.enable = false;
+        };
+
+        home.pointerCursor = {
+          enable = true;
+          package = pkgs.breeze-hacked-cursor-theme;
+          name = "Breeze_Hacked";
+          size = 24;
+          gtk.enable = true;
+          x11.enable = true;
+          hyprcursor.enable = true;
+        };
+
+        xdg.configFile."hypr/hyprland.lua".source = ./lua/hyprland.lua;
+        xdg.configFile."hypr/lua".source = ./lua;
       };
-
-      programs.waybar = import ./modules/waybar { inherit pkgs hyprlandPkg; };
-
-      wayland.windowManager.hyprland = {
-        enable = true;
-        package = hyprlandPkg;
-        # XDPH is installed through xdg.portal.extraPortals below.
-        # Keep Home Manager from applying its own Hyprland override to this
-        # package: the Hyprland flake already provides the matching portal.
-        portalPackage = null;
-        systemd.enable = false;
-      };
-
-      home.pointerCursor = {
-        enable = true;
-        package = pkgs.breeze-hacked-cursor-theme;
-        name = "Breeze_Hacked";
-        size = 24;
-        gtk.enable = true;
-        x11.enable = true;
-        hyprcursor.enable = true;
-      };
-
-      xdg.configFile."hypr/hyprland.lua".source = ./lua/hyprland.lua;
-      xdg.configFile."hypr/lua".source = ./lua;
     };
   };
-};
 }
