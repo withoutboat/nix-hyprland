@@ -6,6 +6,6 @@
     format-disabled = "󰂲";
     tooltip = true;
     tooltip-format = "{controller_alias}\n{num_connections} connected";
-    on-click = "blueman-manager";
+    on-click = "uwsm app -- blueman-manager";
   };
 }
