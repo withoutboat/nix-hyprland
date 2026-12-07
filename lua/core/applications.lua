@@ -1,7 +1,12 @@
 local mainMod = "SUPER"
 
--- Strict UWSM wrapper for application launching
-local function app(cmd, app_name)
+-- Strict UWSM wrapper for application launching.
+-- Network applications opt into the local AWG SOCKS5 proxy.
+local function app(cmd, app_name, use_proxy)
+  if use_proxy then
+    cmd = "awg-proxy " .. cmd
+  end
+
   if app_name then
     return string.format("uwsm app -a %s -- %s", app_name, cmd)
   end
@@ -20,8 +25,7 @@ local function cmd_fallback(candidates)
   end
   return string.format("sh -c '%s || exec %s'", table.concat(parts, " || "), candidates[1])
 end
--- Helper: Focus nearest matching window or launch application.
--- If the active window matches, launches a new instance.
+
 local function is_app(win, class_patterns)
   if not win then return false end
   local c = (win.class or ""):lower()
@@ -40,11 +44,11 @@ local function is_app(win, class_patterns)
   return false
 end
 
-local function focus_or_launch(cmd, class_patterns, app_name)
+local function focus_or_launch(cmd, class_patterns, app_name, use_proxy)
   return function()
     local active = hl.get_active_window()
     if active and is_app(active, class_patterns) then
-      hl.exec_cmd(app(cmd, app_name))
+      hl.exec_cmd(app(cmd, app_name, use_proxy))
       return
     end
 
@@ -57,7 +61,7 @@ local function focus_or_launch(cmd, class_patterns, app_name)
     end
 
     if #matching_wins == 0 then
-      hl.exec_cmd(app(cmd, app_name))
+      hl.exec_cmd(app(cmd, app_name, use_proxy))
       return
     end
 
@@ -106,7 +110,7 @@ local function focus_or_launch(cmd, class_patterns, app_name)
     if best_win then
       hl.dispatch(hl.dsp.focus({ window = best_win }))
     else
-      hl.exec_cmd(app(cmd, app_name))
+      hl.exec_cmd(app(cmd, app_name, use_proxy))
     end
   end
 end
