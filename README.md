@@ -9,7 +9,7 @@ Modular NixOS and Home Manager integration for Hyprland, powered by Hyprland's n
 - **Classic Turquoise Cursor**: Classic Breeze arrow cursor theme with bright turquoise/cyan accents (`Breeze_Hacked`), auto-hiding after 2 seconds of inactivity (`cursor:inactive_timeout = 2`).
 - **UWSM Integration**: Applications and status bars are launched through `uwsm app --` for strict session management.
 - **Smart Focus-or-Launch**: Application hotkeys focus the nearest existing window across workspaces or spawn a new instance if already focused.
-- **Interactive Screenshots**: Area selection via `slurp` with dimension overlays and full editing UI via `swappy` (arrows, text, blur, crop, copy, save).\n- **Centralized Themes**: System and Home Manager Stylix configuration, Catppuccin defaults, per-user Solarized / Tokyo Night themes, wallpaper catalog, and light/dark specialisations.\n- **Shared Visual Styling**: Stylix targets for Firefox, Ghostty, Nushell, Starship, and Zellij, plus centralized theme switching scripts and scheduled switching.
+- **Interactive Screenshots**: Area selection via `slurp` with dimension overlays and full editing UI via `swappy` (arrows, text, blur, crop, copy, save).\n- **Centralized Themes**: System and Home Manager Stylix configuration, Catppuccin defaults, per-user Solarized / Tokyo Night themes, wallpaper catalog, and light/dark specialisations.\n- **Shared Visual Styling**: Stylix targets and appearance settings for Firefox, Ghostty, Nushell, Starship, and Zellij, including Firefox userChrome and terminal transparency, plus centralized theme switching scripts and scheduled switching.
 
 ## Keybindings
 
