@@ -39,6 +39,8 @@ in
     (lib.mkIf (options ? stylix) {
       opacity.terminal = lib.mkForce 0.8;
 
+      programs.zellij.settings.theme = lib.mkDefault "default";
+
       targets = {
         firefox.profileNames = [ "default" ];
         ghostty.enable = lib.mkDefault true;
