@@ -35,11 +35,13 @@ let
   hasVideo = (darkTheme != null && darkTheme ? video) || (lightTheme != null && lightTheme ? video);
 in
 {
+  config = lib.mkIf (options ? programs && options.programs ? zellij) {
+    programs.zellij.settings.theme = lib.mkDefault "default";
+  };
+
   stylix = lib.mkMerge [
     (lib.mkIf (options ? stylix) {
       opacity.terminal = lib.mkForce 0.8;
-
-      programs.zellij.settings.theme = lib.mkDefault "default";
 
       targets = {
         firefox.profileNames = [ "default" ];
