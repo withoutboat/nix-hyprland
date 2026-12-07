@@ -1,5 +1,19 @@
 { pkgs, ... }:
 
+let
+  proxychainsConf = pkgs.writeText "awg-proxychains.conf" ''
+    strict_chain
+    proxy_dns
+    quiet_mode
+
+    [ProxyList]
+    socks5 127.0.0.1 25344
+  '';
+
+  awg-proxy = pkgs.writeShellScriptBin "awg-proxy" ''
+    exec ${pkgs.proxychains-ng}/bin/proxychains4 -q -f ${proxychainsConf} "$@"
+  '';
+in
 {
   home.packages = with pkgs; [
     uwsm
@@ -22,5 +36,6 @@
     telegram-desktop
     xdg-desktop-portal-gtk
     procps
+    awg-proxy
   ];
 }
