@@ -5,8 +5,6 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 in
 {
-  imports = [ ];
-
   programs.hyprland = {
     enable = true;
     package = hyprland.packages.${system}.hyprland;
@@ -20,10 +18,4 @@ in
   programs.dconf.enable = true;
   services.gnome.gnome-keyring.enable = true;
   services.displayManager.defaultSession = "hyprland";
-
-  # NixOS owns the system layer; the corresponding Home Manager layer
-  # is composed automatically for users managed by Home Manager.
-  home-manager.sharedModules = [
-    (import ./home-manager.nix { inherit hyprland; })
-  ];
 }
