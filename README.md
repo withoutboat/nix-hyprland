@@ -1,6 +1,6 @@
 # nix-hyprland
 
-Minimal and modular Hyprland Home Manager configuration flake, powered by Hyprland's native Lua configuration system and UWSM.
+Modular NixOS and Home Manager integration for Hyprland, powered by Hyprland's native Lua configuration system and UWSM. The flake also owns the shared desktop theme system and visual styling.
 
 ## Features
 
@@ -9,7 +9,7 @@ Minimal and modular Hyprland Home Manager configuration flake, powered by Hyprla
 - **Classic Turquoise Cursor**: Classic Breeze arrow cursor theme with bright turquoise/cyan accents (`Breeze_Hacked`), auto-hiding after 2 seconds of inactivity (`cursor:inactive_timeout = 2`).
 - **UWSM Integration**: Applications and status bars are launched through `uwsm app --` for strict session management.
 - **Smart Focus-or-Launch**: Application hotkeys focus the nearest existing window across workspaces or spawn a new instance if already focused.
-- **Interactive Screenshots**: Area selection via `slurp` with dimension overlays and full editing UI via `swappy` (arrows, text, blur, crop, copy, save).
+- **Interactive Screenshots**: Area selection via `slurp` with dimension overlays and full editing UI via `swappy` (arrows, text, blur, crop, copy, save).\n- **Centralized Themes**: System and Home Manager Stylix configuration, Catppuccin defaults, per-user Solarized / Tokyo Night themes, wallpaper catalog, and light/dark specialisations.\n- **Shared Visual Styling**: Stylix targets and appearance settings for Firefox, Ghostty, Nushell, Starship, and Zellij, including Firefox userChrome and terminal transparency, plus centralized theme switching scripts and scheduled switching.
 
 ## Keybindings
 
@@ -107,11 +107,23 @@ Add `nix-hyprland` as an input to your system or Home Manager flake:
   outputs = { self, nixpkgs, home-manager, nix-hyprland, ... }: {
     # In your Home Manager configuration:
     homeModules = [
-      nix-hyprland.homeManagerModules.default # includes swappy and Hyprland integration
+      nix-hyprland.homeManagerModules.default # includes Hyprland, Stylix, themes, Waybar, and swappy
     ];
   };
 }
 ```
+
+For NixOS, import the system integration as well:
+
+```nix
+{
+  imports = [
+    nix-hyprland.nixosModules.default
+  ];
+}
+```
+
+The default NixOS module includes Stylix system defaults and fonts. The default Home Manager module includes the theme catalog, wallpaper service, theme switching commands, and app styling.
 
 You can also import and configure `programs.swappy` standalone:
 

@@ -5,6 +5,10 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 in
 {
+  imports = [
+    ./nix-theme.nix
+  ];
+
   programs.hyprland = {
     enable = true;
     package = hyprland.packages.${system}.hyprland;
