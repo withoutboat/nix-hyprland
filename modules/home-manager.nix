@@ -21,6 +21,7 @@ in
     ./lua.nix
     ./swappy.nix
     ./theme.nix
+    ./firefox-style.nix
     ./theme-scripts.nix
     ./waybar
   ];
