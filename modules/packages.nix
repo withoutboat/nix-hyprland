@@ -15,6 +15,8 @@ let
   '';
 in
 {
+  # Hyprland and its desktop environment dependencies belong to this module.
+  # User applications are installed and configured by nix-home.
   home.packages = with pkgs; [
     uwsm
     pavucontrol
@@ -33,7 +35,6 @@ in
     playerctl
     blueman
     breeze-hacked-cursor-theme
-    telegram-desktop
     xdg-desktop-portal-gtk
     procps
     awg-proxy
