@@ -9,13 +9,13 @@
 
   outputs = { self, nixpkgs, hyprland, ... }: {
     nixosModules = {
-      default = import ./modules/nixos { inherit hyprland; };
+      default = import ./modules/nix.nix { inherit hyprland; };
       hyprland = self.nixosModules.default;
     };
 
     homeManagerModules = {
       swappy = import ./modules/swappy.nix;
-      default = import ./modules { inherit hyprland; };
+      default = import ./modules/home-manager.nix { inherit hyprland; };
     };
   };
 }
