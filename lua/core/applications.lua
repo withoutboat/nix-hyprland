@@ -1,19 +1,14 @@
 local mainMod = "SUPER"
 
--- Strict UWSM wrapper for application launching.
--- Network applications opt into the local AWG SOCKS5 proxy.
-local function app(cmd, app_name, use_proxy)
-  if use_proxy then
-    cmd = "awg-proxy " .. cmd
-  end
-
+-- Launch applications through UWSM. Network proxying is provided by
+-- explicit *-proxy launchers from nix-home, never by this module.
+local function app(cmd, app_name)
   if app_name then
     return string.format("uwsm app -a %s -- %s", app_name, cmd)
   end
   return "uwsm app -- " .. cmd
 end
 
--- Helper to generate a shell command with binary fallbacks (e.g. telegram-desktop vs Telegram)
 local function cmd_fallback(candidates)
   if type(candidates) == "string" then
     return candidates
@@ -44,11 +39,11 @@ local function is_app(win, class_patterns)
   return false
 end
 
-local function focus_or_launch(cmd, class_patterns, app_name, use_proxy)
+local function focus_or_launch(cmd, class_patterns, app_name)
   return function()
     local active = hl.get_active_window()
     if active and is_app(active, class_patterns) then
-      hl.exec_cmd(app(cmd, app_name, use_proxy))
+      hl.exec_cmd(app(cmd, app_name))
       return
     end
 
@@ -61,7 +56,7 @@ local function focus_or_launch(cmd, class_patterns, app_name, use_proxy)
     end
 
     if #matching_wins == 0 then
-      hl.exec_cmd(app(cmd, app_name, use_proxy))
+      hl.exec_cmd(app(cmd, app_name))
       return
     end
 
@@ -110,7 +105,7 @@ local function focus_or_launch(cmd, class_patterns, app_name, use_proxy)
     if best_win then
       hl.dispatch(hl.dsp.focus({ window = best_win }))
     else
-      hl.exec_cmd(app(cmd, app_name, use_proxy))
+      hl.exec_cmd(app(cmd, app_name))
     end
   end
 end
