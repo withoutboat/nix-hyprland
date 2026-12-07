@@ -1,4 +1,4 @@
-{ hyprland }:
+{ hyprland, stylix }:
 { pkgs, ... }:
 
 let
@@ -12,6 +12,7 @@ in
   };
 
   imports = [
+    stylix.homeModules.stylix
     ./packages.nix
     ./environment.nix
     ./portal.nix
@@ -19,6 +20,8 @@ in
     ./cursor.nix
     ./lua.nix
     ./swappy.nix
+    ./theme.nix
+    ./theme-scripts.nix
     ./waybar
   ];
 
