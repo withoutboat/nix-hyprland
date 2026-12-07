@@ -35,9 +35,14 @@ let
   hasVideo = (darkTheme != null && darkTheme ? video) || (lightTheme != null && lightTheme ? video);
 in
 {
-  config = lib.mkIf (options ? programs && options.programs ? zellij) {
-    programs.zellij.settings.theme = lib.mkDefault "default";
-  };
+  config = lib.mkMerge [
+    (lib.mkIf (options ? programs && options.programs ? zellij) {
+      programs.zellij.settings.theme = lib.mkDefault "default";
+    })
+    (lib.mkIf (options ? programs && options.programs ? ghostty) {
+      programs.ghostty.settings.background-opacity = lib.mkDefault 0.8;
+    })
+  ];
 
   stylix = lib.mkMerge [
     (lib.mkIf (options ? stylix) {
