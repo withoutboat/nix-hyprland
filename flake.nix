@@ -1,5 +1,5 @@
 {
-  description = "Minimal Hyprland Home Manager module";
+  description = "Hyprland NixOS and Home Manager modules";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -8,9 +8,14 @@
   };
 
   outputs = { self, nixpkgs, hyprland, ... }: {
+    nixosModules = {
+      default = import ./modules/nix.nix { inherit hyprland; };
+      hyprland = self.nixosModules.default;
+    };
+
     homeManagerModules = {
       swappy = import ./modules/swappy.nix;
-      default = import ./modules { inherit hyprland; };
+      default = import ./modules/home-manager.nix { inherit hyprland; };
     };
   };
 }
