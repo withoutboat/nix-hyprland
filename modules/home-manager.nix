@@ -12,7 +12,6 @@ in
   };
 
   imports = [
-    stylix.homeModules.stylix
     ./packages.nix
     ./environment.nix
     ./portal.nix
