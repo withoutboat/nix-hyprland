@@ -1,4 +1,4 @@
-{ hyprland, stylix }:
+{ hyprland, ... }:
 { pkgs, ... }:
 
 let
